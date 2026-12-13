@@ -54,32 +54,38 @@ def gmail_draft_email(to: list[str], subject: str, body: str, cc: list[str] | No
 #     return send_email(to, subject, body, cc, bcc)
 
 @mcp.tool()
-def google_docs_append(document_id: str, content: str) -> dict:
+def google_docs_append(document_id: str, content: str, format: str = "plain") -> dict:
     """
     Append text content to a Google Doc.
     
     Args:
         document_id: The ID of the Google Document (found in the URL).
         content: The text content to append.
+        format: "plain" (default) inserts the text as is. "markdown" renders
+            # headings, - and 1. lists, > quotes, --- dividers and **bold**/*italic*
+            as real Docs formatting.
         
     Returns:
         dict: A dictionary containing the document_id, revision_id, and confirmation message.
     """
-    return append_to_doc(document_id, content)
+    return append_to_doc(document_id, content, format)
 
 @mcp.tool()
-def google_docs_insert_top(document_id: str, content: str) -> dict:
+def google_docs_insert_top(document_id: str, content: str, format: str = "plain") -> dict:
     """
     Insert text content at the top of a Google Doc (index 1).
     
     Args:
         document_id: The ID of the Google Document (found in the URL).
         content: The text content to insert.
+        format: "plain" (default) inserts the text as is. "markdown" renders
+            # headings, - and 1. lists, > quotes, --- dividers and **bold**/*italic*
+            as real Docs formatting.
         
     Returns:
         dict: A dictionary containing the document_id, revision_id, and confirmation message.
     """
-    return insert_top_of_doc(document_id, content)
+    return insert_top_of_doc(document_id, content, format)
 
 
 class APIKeyMiddleware(BaseHTTPMiddleware):
