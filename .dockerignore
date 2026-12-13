@@ -1,0 +1,31 @@
+# Secrets — must never be baked into an image layer
+.env
+.env.*
+!.env.example
+token.json
+credentials.json
+client_secret_*.json
+
+# Git / IDE
+.git
+.gitignore
+.vscode
+.idea
+
+# Python
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.ruff_cache
+
+# Docs not needed at runtime — NOTE: README.md is deliberately NOT excluded
+# here. pyproject.toml's readme="README.md" field is validated by hatchling
+# during the second `uv sync` (after COPY . .), so it must be present in
+# the build context — excluding it reproduces the exact build failure
+# fixed earlier in this repo's history (see git log).
+Docs
+transfercontext.md

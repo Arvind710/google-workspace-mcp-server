@@ -1,0 +1,29 @@
+# Environment variables and secrets
+.env
+credentials.json
+token.json
+client_secret_*.json
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caching and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Distributions and builds
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
