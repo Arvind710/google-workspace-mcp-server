@@ -11,9 +11,9 @@ With the operator's consent, through Google OAuth:
 | Scope | Used for |
 |---|---|
 | `gmail.compose` | Creating draft emails. Sending is disabled in the code. |
-| `documents` | Inserting text into Google Docs on an allowlist |
+| `drive.file` | Inserting text into Google Docs that this app created, on an allowlist. It cannot see any other Docs or Drive files. |
 
-It does not read the inbox, contacts, Drive files or any other Google data.
+It does not read the inbox, contacts, other Drive files or any other Google data.
 
 ## What it stores
 

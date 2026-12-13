@@ -35,6 +35,21 @@ An MCP server that exposes Gmail (draft) and Google Docs (append/insert content)
    Required: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `MCP_API_KEY` (the server returns 500 on every request if this is unset — generate one with `python -c "import secrets; print(secrets.token_urlsafe(32))"`).
    Strongly recommended before exposing the server publicly: `ALLOWED_DOCUMENT_IDS` / `ALLOWED_RECIPIENT_EMAILS` — see `.env.example` for details.
 
+## Permissions (least privilege)
+
+| Scope | Why this one |
+|---|---|
+| `drive.file` | The server can only write to Docs **it created**. Your other Docs and Drive files stay out of reach, even if the token leaks. |
+| `gmail.compose` | The narrowest Gmail scope that can create drafts. Google bundles sending into it, so the send tool is disabled in `server.py`. |
+
+Because of `drive.file`, create the target Doc with this app rather than in the Docs UI:
+
+```bash
+python auth_setup.py --create-doc "Weekly Pulse"
+```
+
+This signs you in, writes `token.json` and prints the new Doc's ID. Put that ID in `ALLOWED_DOCUMENT_IDS`.
+
 ## Running the Server
 To start the server over Streamable HTTP:
 ```bash

@@ -9,9 +9,14 @@ from .errors import AuthenticationError
 
 load_dotenv()
 
+# Least privilege:
+# - drive.file: only Docs this app created (see auth_setup.py --create-doc), never
+#   the rest of the account's Docs/Drive, even if the token leaks.
+# - gmail.compose: the narrowest Gmail scope that can create drafts. Google bundles
+#   sending into it, so sending is disabled in server.py instead.
 SCOPES = [
     'https://www.googleapis.com/auth/gmail.compose',
-    'https://www.googleapis.com/auth/documents'
+    'https://www.googleapis.com/auth/drive.file',
 ]
 
 def get_credentials() -> Credentials:
