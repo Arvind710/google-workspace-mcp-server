@@ -3,8 +3,8 @@
 <p>This server is a personal tool. Its only Google user is its operator, the owner of this repository. It is not offered as a service to anyone else.</p>
 <h2>What it accesses</h2>
 <p>With the operator&#x27;s consent, through Google OAuth:</p>
-<table><tr><th>Scope</th><th>Used for</th></tr><tr><td><code>gmail.compose</code></td><td>Creating draft emails. Sending is disabled in the code.</td></tr><tr><td><code>documents</code></td><td>Inserting text into Google Docs on an allowlist</td></tr></table>
-<p>It does not read the inbox, contacts, Drive files or any other Google data.</p>
+<table><tr><th>Scope</th><th>Used for</th></tr><tr><td><code>gmail.compose</code></td><td>Creating draft emails. Sending is disabled in the code.</td></tr><tr><td><code>drive.file</code></td><td>Inserting text into Google Docs that this app created, on an allowlist. It cannot see any other Docs or Drive files.</td></tr></table>
+<p>It does not read the inbox, contacts, other Drive files or any other Google data.</p>
 <h2>What it stores</h2>
 <p>Only the OAuth token, kept as an encrypted secret in the operator&#x27;s own deployment. It keeps no logs of document or email content and has no database.</p>
 <h2>Sharing</h2>
