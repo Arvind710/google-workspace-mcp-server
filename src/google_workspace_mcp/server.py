@@ -4,7 +4,7 @@ from mcp.server.fastmcp import FastMCP
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 from .gmail_tools import create_draft, send_email
-from .docs_tools import append_to_doc, insert_top_of_doc
+from .docs_tools import append_to_doc, insert_top_of_doc, replace_section_in_doc
 
 # Initialize FastMCP Server
 # host/port must be set in the constructor for MCP SDK v1.28.x
@@ -86,6 +86,26 @@ def google_docs_insert_top(document_id: str, content: str, format: str = "plain"
         dict: A dictionary containing the document_id, revision_id, and confirmation message.
     """
     return insert_top_of_doc(document_id, content, format)
+
+@mcp.tool()
+def google_docs_replace_section(document_id: str, heading: str, content: str, format: str = "plain") -> dict:
+    """
+    Replace one section of a Google Doc in place, e.g. an updated weekly entry.
+
+    The section starts at the paragraph whose text is exactly `heading` and ends
+    after the next divider (`---`), or before the next heading of the same level.
+    Fails if the heading isn't found, so it never adds a duplicate.
+
+    Args:
+        document_id: The ID of the Google Document (found in the URL).
+        heading: The exact text of the section's heading, without '#'.
+        content: The new section, including its heading.
+        format: "plain" (default) or "markdown" (see google_docs_append).
+
+    Returns:
+        dict: The document_id, the replaced index range, and a confirmation message.
+    """
+    return replace_section_in_doc(document_id, heading, content, format)
 
 
 class APIKeyMiddleware(BaseHTTPMiddleware):
